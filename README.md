@@ -36,6 +36,8 @@ Keep real résumés, company records and private messages out of public reposito
 
 ## About Elip
 
-Elip is an AI-native recruitment firm. People tell Elip what they want to do next. Elip finds jobs and explains why they fit. [Hiring teams](https://tryelip.ai/companies) see what someone has done and why the role might interest them. The person decides whether to meet.
+Elip is a [Y Combinator-backed](https://www.ycombinator.com/companies/elip-ai), AI-native recruitment firm. People tell Elip what they want to do next. Elip finds jobs and explains why they fit. [Hiring teams](https://tryelip.ai/companies) see what someone has done and why the role might interest them. The person decides whether to meet.
+
+Find [Elip on LinkedIn](https://www.linkedin.com/company/elipai/).
 
 The guides work without an Elip account. They illustrate how to reason about a match. Real openings, interest and hiring decisions need to be checked with the people involved.

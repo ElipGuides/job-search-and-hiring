@@ -38,7 +38,27 @@ these annotations and does not interpret prose.
 Use `true` for yes, `false` for no and `null` for unknown. Keep each excerpt,
 annotation and follow-up question together.
 
-In a practice copy, replace B1 with “Fully remote from Portugal is permitted.”
-Set its value to `true` and remove its `ask` field. Run the comparison again.
-Only B’s location should change from unknown to confirmed, and its question
-should disappear. Run the tests on the original example.
+In a practice copy, imagine the employer confirms in writing that you can
+work fully remotely from Portugal. Keep B1 as the original posting. Add
+the reply as B3 inside the same `remote` object. The whole object should look like this.
+
+```json
+{
+  "id": "B1",
+  "value": null,
+  "excerpt": "Remote role on a team spread across Asia and Europe.",
+  "ask": "Can I work from Portugal year-round without office attendance?",
+  "confirmation": {
+    "id": "B3",
+    "value": true,
+    "excerpt": "Fully remote from Portugal is permitted."
+  }
+}
+```
+
+Run the comparison again. The output keeps the original words from B1 and
+cites B3 for the decision. Only B’s location should change. Its location
+question disappears. Try a negative reply next, changing both the quote
+and the value. What changes in the comparison?
+
+Use the original example when running the tests.

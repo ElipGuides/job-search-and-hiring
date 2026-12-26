@@ -36,15 +36,37 @@ class JobComparisonTests(unittest.TestCase):
 
     def test_confirming_location_changes_no_other_role(self):
         original = compare(self.data).split("\n\n")
-        self.data["jobs"][1]["remote"] = {
-            "id": "B1", "value": True,
+        self.data["jobs"][1]["remote"]["confirmation"] = {
+            "id": "B3", "value": True,
             "excerpt": "Fully remote from Portugal is permitted.",
         }
         updated = compare(self.data).split("\n\n")
         self.assertEqual(original[:2] + original[3:], updated[:2] + updated[3:])
-        self.assertIn("[M1, B1] Meets requirement", updated[2])
+        self.assertIn("[M1, B3] Meets requirement", updated[2])
+        self.assertIn(original[2].splitlines()[1], updated[2])
+        self.assertIn("Follow-up [B3]", updated[2])
         self.assertNotIn("Ask [B1]", updated[2])
-        self.assertEqual(original[2].splitlines()[4], updated[2].splitlines()[4])
+        self.assertIn(original[2].splitlines()[4], updated[2])
+
+    def test_confirmation_with_a_negative_answer(self):
+        self.data["jobs"][1]["remote"]["confirmation"] = {
+            "id": "B3", "value": False,
+            "excerpt": "We cannot employ someone working from Portugal.",
+        }
+        result = compare(self.data)
+        self.assertIn("[M1, B3] Conflict", result)
+        self.assertNotIn("Ask [B1]", result)
+        self.assertIn("Ask [C1]", result)
+
+    def test_confirmation_needs_a_new_source_and_an_answer(self):
+        for row in ({"id": "B1", "value": True, "excerpt": "Yes"},
+                    {"id": "B3", "value": None, "excerpt": "Unclear"},
+                    {"id": "B3", "value": False},
+                    {"id": "A1", "value": True, "excerpt": "Yes"},
+                    {"id": "B3", "value": False, "excerpt": "   "}, None):
+            self.data["jobs"][1]["remote"]["confirmation"] = row
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                compare(self.data)
 
     def test_bad_data_is_not_treated_as_true_or_false(self):
         for value in ("false", 0, 1, []):

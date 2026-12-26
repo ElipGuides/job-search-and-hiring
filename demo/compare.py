@@ -26,9 +26,25 @@ def compare(data):
         f"Before   [{before['id']}] {before['text']}",
         f"After    [{after['id']}] {after['text']}",
     ]
+    sources = {resume["id"], must["id"], before["id"], after["id"]}
+    for job in data["jobs"]:
+        sources.update((job["remote"]["id"], job["reports"]["id"]))
+
     for job in data["jobs"]:
         remote, reports = job["remote"], job["reports"]
-        location = status(remote.get("value"), True, required=True)
+        location_fact = remote.get("confirmation", remote)
+        if location_fact is not remote:
+            if not isinstance(location_fact, dict):
+                raise ValueError("A confirmation needs its own source and answer.")
+            source_id, quote = location_fact.get("id"), location_fact.get("excerpt")
+            if not isinstance(source_id, str) or not source_id.strip() or source_id in sources:
+                raise ValueError("Give the new source a different ID.")
+            if not isinstance(quote, str) or not quote.strip():
+                raise ValueError("Include the employer’s reply.")
+            if type(location_fact.get("value")) is not bool:
+                raise ValueError("Use a yes or no answer for a confirmation.")
+            sources.add(source_id)
+        location = status(location_fact.get("value"), True, required=True)
         old = status(reports.get("value"), before["wants_reports"])
         new = status(reports.get("value"), after["wants_reports"])
         lines.extend([
@@ -36,10 +52,14 @@ def compare(data):
             job["title"],
             f"  [{remote['id']}] {remote['excerpt']}",
             f"  [{reports['id']}] {reports['excerpt']}",
-            f"  Location [{must['id']}, {remote['id']}] {location} (both times)",
+        ])
+        if location_fact is not remote:
+            lines.append(f"  Follow-up [{location_fact['id']}] {location_fact['excerpt']}")
+        lines.extend([
+            f"  Location [{must['id']}, {location_fact['id']}] {location} (both times)",
             f"  Management [{reports['id']}] [{before['id']}] {old} → [{after['id']}] {new}",
         ])
-        for fact in (remote, reports):
+        for fact in (location_fact, reports):
             if fact.get("ask"):
                 lines.append(f"  Ask [{fact['id']}] {fact['ask']}")
     return "\n".join(lines)
