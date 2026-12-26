@@ -1,0 +1,52 @@
+{
+  "resume": {
+    "id": "R1",
+    "excerpt": "Built a demand forecast and mentored two analysts on the project."
+  },
+  "must": {
+    "id": "M1",
+    "text": "I must be able to work fully remotely from Portugal."
+  },
+  "preference": [
+    {"id": "P1", "wants_reports": true, "text": "I’d like to manage a team again."},
+    {"id": "P2", "wants_reports": false, "text": "I’d prefer a role with no direct reports."}
+  ],
+  "jobs": [
+    {
+      "title": "Forecasting Manager",
+      "remote": {
+        "id": "A1", "value": true,
+        "excerpt": "Work fully remotely from any country, including Portugal."
+      },
+      "reports": {
+        "id": "A2", "value": true,
+        "excerpt": "You will directly manage three forecasting analysts."
+      }
+    },
+    {
+      "title": "Senior Product Analyst",
+      "remote": {
+        "id": "B1", "value": null,
+        "excerpt": "Remote role on a team spread across Asia and Europe.",
+        "ask": "Can I work from Portugal year-round without office attendance?"
+      },
+      "reports": {
+        "id": "B2", "value": false,
+        "excerpt": "This individual contributor position has no direct reports."
+      }
+    },
+    {
+      "title": "Analytics Lead",
+      "remote": {
+        "id": "C1", "value": false,
+        "excerpt": "Two days each week in our Toronto office are mandatory.",
+        "ask": "Is there a separate fully remote version of this role open in Portugal?"
+      },
+      "reports": {
+        "id": "C2", "value": null,
+        "excerpt": "Lead planning sessions and coach new analysts.",
+        "ask": "Would any analysts report directly to me?"
+      }
+    }
+  ]
+}
